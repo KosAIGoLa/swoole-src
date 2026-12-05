@@ -11,7 +11,7 @@ require __DIR__ . '/../include/bootstrap.php';
 $pm = new ProcessManager;
 $pm->parentFunc = function ($pid) use ($pm) {
     $file = TEST_IMAGE;
-    if (Assert::assert(!empty($res = `nghttp -d {$file} https://127.0.0.1:{$pm->getFreePort()}/ > /dev/stdout 2>/dev/null`))) {
+    if (Assert::assert(!empty($res = shell_exec("nghttp -d {$file} https://127.0.0.1:{$pm->getFreePort()}/ > /dev/stdout 2>/dev/null")))) {
         Assert::same(md5($res), md5_file($file));
     }
     $pm->kill();

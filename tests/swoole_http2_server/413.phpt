@@ -12,7 +12,7 @@ $pm = new ProcessManager;
 $pm->parentFunc = function ($pid) use ($pm) {
     $file = tempnam('/tmp', 'swoole_http2_');
     file_put_contents($file, str_repeat('A', 2 * 1024 * 1024));
-    Assert::assert(empty($res = `nghttp -d {$file} https://127.0.0.1:{$pm->getFreePort()}/ > /dev/stdout 2>/dev/null`));
+    Assert::assert(empty($res = shell_exec("nghttp -d {$file} https://127.0.0.1:{$pm->getFreePort()}/ > /dev/stdout 2>/dev/null")));
     $pm->kill();
     unlink($file);
 };
